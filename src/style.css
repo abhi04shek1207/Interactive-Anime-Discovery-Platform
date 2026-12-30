@@ -1,0 +1,156 @@
+@import "tailwindcss";
+:root {
+  --accent: #ff983d;
+  color: #fafafa;
+  font-family: Arial, sans-serif;
+  scroll-padding-top: 88px;
+  color-scheme: dark;
+}
+body {
+  background-image: radial-gradient(
+    ellipse 70% 440px at 50% 180px,
+    #44221577,
+    transparent
+  );
+}
+.wrap {
+  width: min(1140px, 92%);
+  margin: auto;
+}
+header {
+  position: sticky;
+  top: 0;
+  background: #090b11f5;
+  border-bottom: 1px solid #ffffff19;
+  z-index: 5;
+}
+nav {
+  display: flex;
+  gap: 32px;
+  font-size: 14px;
+  font-weight: bold;
+}
+span,
+small,
+nav a:hover {
+  color: var(--accent);
+}
+small {
+  text-transform: uppercase;
+  font: bold 12px monospace;
+  letter-spacing: 1.4px;
+}
+@layer components {
+  button,
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: 1px solid #373944;
+    background: #13151d;
+    color: white;
+    border-radius: 9px;
+    padding: 11px 16px;
+    font: bold 14px Arial;
+    cursor: pointer;
+  }
+}
+button:hover,
+.btn:hover,
+button[aria-pressed="true"] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.primary,
+.primary:hover {
+  background: var(--accent);
+  color: #120d07;
+}
+#hero {
+  padding: clamp(42px, 6vw, 90px) 0;
+}
+h1,
+h2,
+h3 {
+  font-weight: 950;
+  letter-spacing: -0.045em;
+  line-height: 1.05;
+}
+h1 {
+  font-size: clamp(50px, 10vw, 130px);
+  font-style: italic;
+  letter-spacing: -0.075em;
+  margin: 10px 0 18px;
+}
+h2 {
+  font-size: clamp(30px, 4vw, 46px);
+  margin: 10px 0 24px;
+}
+article h2 {
+  font-size: 34px;
+  margin-bottom: 12px;
+}
+h3 {
+  font-size: 23px;
+  margin: 8px 0;
+}
+p,
+td {
+  color: #bec0ce;
+  line-height: 1.65;
+}
+article,
+.quiz,
+table {
+  background: #11141e;
+  border: 1px solid #282b35;
+  border-radius: 16px;
+  overflow: hidden;
+}
+#characters,
+#compare,
+.quiz {
+  margin-top: 76px;
+}
+table {
+  text-align: left;
+  min-width: 680px;
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+td,
+th {
+  padding: 18px;
+  border-bottom: 1px solid #272938;
+}
+.quiz {
+  padding: clamp(20px, 5vw, 56px);
+  text-align: center;
+  background: linear-gradient(125deg, #2b1b16, #10121c 65%);
+}
+@media (max-width: 767px) {
+  nav {
+    display: none;
+  }
+  nav.expanded {
+    display: grid;
+    position: absolute;
+    top: 68px;
+    right: 0;
+    padding: 24px;
+    background: #11141e;
+    width: 100%;
+    gap: 18px;
+  }
+  button,
+  .btn {
+    font-size: 13px;
+    padding: 10px;
+  }
+  small {
+    font-size: 11px;
+    letter-spacing: 0.8px;
+  }
+}
